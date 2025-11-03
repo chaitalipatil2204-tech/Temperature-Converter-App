@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Temperature Converter App</title>
+    <style>
+        * { 
+            font-size: 40px;  
+            text-align: center;  
+            margin: auto;
+        }
+        body {
+            background-color: black;  
+            color: wheat;
+        }
+        .fc { 
+            border: solid;    
+            width: 50%;   
+            padding: 2%;   
+            border-radius: 30px;
+        }
+        input[type=radio] { 
+            height: 0.5em; 
+            width: 4%;  
+            margin-left: 5%;
+        }
+    </style>
+</head>
+<body>
+    <br/>
+    <h1>Temperature Converter App</h1>
+    <br/>
+    <div class="fc">
+        <!-- FIX: added parentheses to 'onsubmit' call and changed the return type -->
+        <form onsubmit="return show()"> 
+            <input type="number" step="0.01" id="temp" placeholder="Enter Temperature"/>
+            <br/><br/>
+            <!-- FIX: removed '=' typo from input type -->
+            <input type="radio" name="choice" id="c2f"/> C → F
+            <input type="radio" name="choice" id="f2c" checked/> F → C
+            <br/><br/>
+            <input type="submit" value="Convert"/>
+        </form>
+    </div>
+    <!-- FIX: changed id="msg" (was msgp) and made tag properly closed -->
+    <h2 id="msg"></h2>
+
+    <script>
+        function show() { 
+            event.preventDefault();  // prevents form submission
+
+            let temp = document.getElementById("temp");
+            let c2f = document.getElementById("c2f");
+            let f2c = document.getElementById("f2c");
+            let msg = document.getElementById("msg");
+
+            // input validation
+            if (temp.value === "") {
+                alert("Temperature cannot be empty!");
+                msg.innerHTML = "";
+                temp.focus();
+                return false;
+            }
+
+            // FIX: variable name (Temp → temp) and 'checked' (not 'Checked')
+            let t = parseFloat(temp.value);
+
+            if (c2f.checked) {
+                let r = (t * 9 / 5) + 32;
+                msg.innerHTML = "Fahrenheit = " + r.toFixed(2);
+            } 
+            else if (f2c.checked) {
+                let r = (t - 32) * 5 / 9;
+                msg.innerHTML = "Celsius = " + r.toFixed(2);
+            }
+
+            return false;  // prevent form refresh
+        }
+    </script>
+</body>
+</html>
